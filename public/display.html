@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPL Auction Live Display</title>
+    <link rel="stylesheet" href="/css/display.css" />
+  </head>
+  <body>
+    <div class="display-shell">
+      <header class="event-header">
+        <div class="event-header-main">
+          <div class="event-title-block">
+            <div class="badge-live">LIVE</div>
+            <h1 class="event-title">IPL Player Auction</h1>
+          </div>
+          <p class="event-subtitle">Season 2026 &middot; Hyderabad &middot; Information Technology</p>
+        </div>
+        <div class="event-header-meta">
+          <div class="meta-chip">Format: T20</div>
+          <div class="meta-chip">Min Squad: 15</div>
+          <div class="meta-chip">Overseas Slots in High Demand</div>
+        </div>
+      </header>
+
+      <main class="display-layout">
+        <section class="center-stage">
+          <div class="teams-column teams-column-left">
+            <div class="teams-stack" id="displayTeamsLeft"></div>
+          </div>
+
+          <div class="center-stage-main">
+            <div id="playerStage" class="player-stage"></div>
+            <div class="bid-highlight">
+              <span class="label">Current Bid</span>
+              <span id="displayBid" class="value">₹0.00 Cr</span>
+            </div>
+            <div class="countdown" id="displayCountdown"></div>
+          </div>
+
+          <div class="teams-column teams-column-right">
+            <div class="teams-stack" id="displayTeamsRight"></div>
+          </div>
+        </section>
+
+        <div id="resultOverlay" class="result-overlay hidden">
+          <div class="result-content">
+            <h2 id="resultTitle">SOLD</h2>
+            <p id="resultSubtitle"></p>
+          </div>
+        </div>
+      </main>
+
+      <footer class="live-ticker">
+        <span class="ticker-label">Auction Centre</span>
+        <span class="ticker-separator">•</span>
+        <span class="ticker-text">
+          Franchise owners, get ready for the next bid. Overseas stars and uncapped talents going under the hammer tonight.
+        </span>
+      </footer>
+
+      <div class="fest-logo">
+        <img
+          src="/assets/yukti.png"
+          alt="Yukti Tech Fest"
+        />
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/display.js"></script>
+  </body>
+</html>

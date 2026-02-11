@@ -1,0 +1,239 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c1016;
+  --panel: #141a22;
+  --card: #1c2430;
+  --accent: #ffba08;
+  --success: #4caf50;
+  --danger: #e53935;
+  --text: #f5f7fb;
+  --muted: #99a4b4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px;
+  background: linear-gradient(90deg, #131a24, #10151d);
+  border-bottom: 1px solid #1f2a36;
+}
+
+.status-pill {
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #1f2a36;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  padding: 24px 40px 40px;
+}
+
+.player-list {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 16px;
+  height: calc(100vh - 140px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.players-container {
+  margin-top: 12px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.player-item {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.player-item:hover {
+  transform: translateY(-2px);
+  border-color: #2c3b4c;
+}
+
+.player-item.pending {
+  border-left: 4px solid var(--accent);
+}
+
+.player-item.sold {
+  opacity: 0.6;
+  border-left: 4px solid var(--success);
+}
+
+.player-item.unsold {
+  opacity: 0.6;
+  border-left: 4px solid var(--danger);
+}
+
+.auction-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auction-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.auction-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.player-card {
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 20px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.player-card img {
+  width: 160px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #10151d;
+}
+
+.player-info h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.player-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.player-empty {
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  background: #1f2a36;
+  color: var(--text);
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: #263446;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #141414;
+}
+
+button.success {
+  background: var(--success);
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+.bid-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.bid-info {
+  background: var(--panel);
+  padding: 16px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teams-panel {
+  background: var(--panel);
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.teams-container {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.team-card {
+  background: var(--card);
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.team-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(255, 186, 8, 0.2);
+}
+
+.team-card img {
+  width: 36px;
+  height: 36px;
+}
+
+.team-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.team-meta span {
+  font-size: 13px;
+  color: var(--muted);
+}

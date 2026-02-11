@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPL Auction Admin Panel</title>
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div>
+        <h1>IPL Auction Admin Panel</h1>
+        <p>Control the live auction and synchronize with the display screen.</p>
+      </div>
+      <div class="status-pill" id="auctionStatus">IDLE</div>
+    </header>
+
+    <main class="layout">
+      <section class="player-list">
+        <h2>Players</h2>
+        <div id="playersContainer" class="players-container"></div>
+      </section>
+
+      <section class="auction-panel">
+        <div class="auction-main">
+          <div class="current-player">
+            <h2>Current Player</h2>
+            <div class="player-card" id="currentPlayerCard">
+              <div class="player-empty">Select a player to start the auction.</div>
+            </div>
+          </div>
+
+          <aside class="auction-sidebar">
+            <div class="bid-section">
+              <div class="bid-info">
+                <span>Current Bid</span>
+                <strong id="currentBid">₹0.00 Cr</strong>
+              </div>
+              <div class="bid-info">
+                <span>Current Team</span>
+                <strong id="currentTeam">None</strong>
+              </div>
+              <div class="bid-info">
+                <span>Countdown</span>
+                <strong id="countdown">-</strong>
+              </div>
+            </div>
+
+            <div class="controls">
+              <button id="startAuctionBtn" class="primary">Start Auction</button>
+              <button id="startCountdownBtn">Start 5s Countdown</button>
+              <button id="soldBtn" class="success">SOLD</button>
+              <button id="unsoldBtn" class="danger">UNSOLD</button>
+              <button id="resetBtn">Reset Current Bid</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="teams-panel">
+          <h2>Teams</h2>
+          <p>Select the team currently placing the bid.</p>
+          <div id="teamsContainer" class="teams-container"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/admin.js"></script>
+  </body>
+</html>
